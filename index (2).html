@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canopy — Community Plant Library</title>
+  <meta name="description" content="Borrow a houseplant from your neighborhood library, keep it as long as it thrives, pass it on when you're ready.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 34 C20 22 20 14 20 6 C28 6 34 12 34 20 C34 28 28 34 20 34 Z' fill='%23A0D4E0'/%3E%3Cpath d='M20 34 C20 22 20 14 20 6 C12 6 6 12 6 20 C6 28 12 34 20 34 Z' fill='%23A5958F'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#catalog">Skip to plant catalog</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M20 34 C20 22 20 14 20 6 C28 6 34 12 34 20 C34 28 28 34 20 34 Z" fill="var(--sky)"/>
+          <path d="M20 34 C20 22 20 14 20 6 C12 6 6 12 6 20 C6 28 12 34 20 34 Z" fill="var(--mocha)"/>
+        </svg>
+        <span>Canopy</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">
+        <span class="visually-hidden">Menu</span>
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+
+      <nav id="primaryNav" class="primary-nav" aria-label="Primary">
+        <a href="#catalog">Catalog</a>
+        <a href="#how">How it works</a>
+        <a href="#footer">Visit a branch</a>
+        <a class="nav-cta" href="#catalog">Reserve a plant</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A library card, but for plants</p>
+        <h1>Grow something without owning it forever.</h1>
+        <p class="hero-lede">Check out a plant the way you'd check out a novel. Keep it while it's thriving in your window, return it when you're travelling, and let the next person give it a home.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalog">Browse the shelf</a>
+          <a class="btn btn-ghost" href="#how">How borrowing works</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img
+          class="hero-photo"
+          src="https://images.pexels.com/photos/16269026/pexels-photo-16269026.jpeg?auto=compress&cs=tinysrgb&w=700"
+          alt="A collection of leafy houseplants in pots by a window"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        >
+        <svg viewBox="0 0 320 320" class="hero-svg" style="display:none" aria-hidden="true">
+          <circle cx="160" cy="160" r="150" fill="var(--grey)"/>
+          <path d="M160 260 C160 190 160 140 160 70 C210 70 250 110 250 160 C250 210 210 250 160 250 Z" fill="var(--mocha)" opacity="0.9"/>
+          <path d="M160 260 C160 190 160 140 160 70 C110 70 70 110 70 160 C70 210 110 250 160 250 Z" fill="var(--sky)" opacity="0.9"/>
+          <line x1="160" y1="70" x2="160" y2="260" stroke="var(--ink)" stroke-width="2" opacity="0.25"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="catalog-heading">
+        <h2>The shelf, today</h2>
+        <p>Filter by what your space can offer a plant — light, water, and whether curious pets are involved.</p>
+      </div>
+
+      <div class="catalog-controls">
+        <label class="search-field">
+          <span class="visually-hidden">Search plants by name</span>
+          <input type="search" id="searchInput" placeholder="Search by name, e.g. Pothos">
+        </label>
+        <label class="available-toggle">
+          <input type="checkbox" id="availableOnly">
+          <span>Show available only</span>
+        </label>
+      </div>
+
+      <div class="catalog-layout">
+        <aside class="filters" aria-label="Filter plants by category">
+          <h3 class="filters-title">Suits your space</h3>
+          <ul class="filter-list" id="filterList">
+            <li><button class="filter-chip is-active" data-filter="all">All plants</button></li>
+            <li><button class="filter-chip" data-filter="low-light">Low light</button></li>
+            <li><button class="filter-chip" data-filter="full-sun">Full sun</button></li>
+            <li><button class="filter-chip" data-filter="low-water">Low water</button></li>
+            <li><button class="filter-chip" data-filter="pet-safe">Pet-safe</button></li>
+            <li><button class="filter-chip" data-filter="air-purifying">Air-purifying</button></li>
+          </ul>
+        </aside>
+
+        <div class="grid-wrap">
+          <p class="results-count" id="resultsCount" aria-live="polite"></p>
+          <div class="card-grid" id="cardGrid"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <svg class="empty-state-art" viewBox="0 0 120 100" aria-hidden="true">
+              <ellipse cx="60" cy="86" rx="34" ry="6" fill="var(--ink)" opacity="0.06"/>
+              <path d="M38 46 L44 78 L76 78 L82 46 Z" fill="var(--mocha)"/>
+              <rect x="35" y="38" width="50" height="10" rx="4" fill="var(--mocha-dark)"/>
+              <path d="M50 38 C48 26 52 18 60 18 C68 18 72 26 70 38" fill="none" stroke="var(--mocha-dark)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 5" opacity="0.6"/>
+            </svg>
+            <p>No plants match those filters right now — try clearing one.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section" id="how">
+      <h2>How borrowing works</h2>
+      <ol class="how-steps">
+        <li>
+          <img class="step-photo" src="https://images.pexels.com/photos/22610800/pexels-photo-22610800.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Rows of potted plants to choose from at a nursery" loading="lazy" onerror="this.style.display='none';">
+          <span class="step-mark" aria-hidden="true">1</span>
+          <h3>Reserve on the shelf</h3>
+          <p>Pick a plant that matches your light and your travel schedule, then reserve it here.</p>
+        </li>
+        <li>
+          <img class="step-photo" src="https://images.pexels.com/photos/8989348/pexels-photo-8989348.jpeg?auto=compress&cs=tinysrgb&w=400" alt="A neighborhood plant nursery where you collect your reservation" loading="lazy" onerror="this.style.display='none';">
+          <span class="step-mark" aria-hidden="true">2</span>
+          <h3>Pick it up nearby</h3>
+          <p>Collect it from your neighborhood branch along with a one-page care card.</p>
+        </li>
+        <li>
+          <img class="step-photo" src="https://images.pexels.com/photos/6442/pexels-photo-6442.jpeg?auto=compress&cs=tinysrgb&w=400" alt="A watering can beside a garden, ready for plant care" loading="lazy" onerror="this.style.display='none';">
+          <span class="step-mark" aria-hidden="true">3</span>
+          <h3>Return or renew</h3>
+          <p>Bring it back when you're ready, or renew it for another season if it's settled in.</p>
+        </li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark-small" aria-hidden="true"></span>
+        <p>Canopy Plant Library</p>
+      </div>
+      <ul class="footer-contact">
+        <li>📍 Greater Lucknow, India</li>
+        <li>✉ hello@canopylibrary.org</li>
+        <li>📞 +91 89330 06408</li>
+      </ul>
+    </div>
+  </footer>
+
+  <div id="liveRegion" class="visually-hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
